@@ -1,0 +1,34 @@
+# nonk8s
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: matrikkel-rest-api-kommunereform
+  tags: [public]
+  links:
+    - url: https://github.com/kartverket/matrikkel-rest-api-kommunereform
+      title: matrikkel-rest-api-kommunereform på GitHub
+spec:
+  type: service
+  lifecycle: production
+  owner: matrikkel
+  system: matrikkel
+  dependsOn:
+    - resource:default/SKIP
+  providesApis:
+    - matrikkel-rest-api-kommunereform-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: matrikkel-rest-api-kommunereform-api
+  tags: [public]
+spec:
+  type: openapi
+  lifecycle: production
+  owner: matrikkel
+  system: matrikkel
+  definition: |
+    openapi: "3.0.0"
+    info:
+      title: matrikkel-rest-api-kommunereform API
+    paths:
