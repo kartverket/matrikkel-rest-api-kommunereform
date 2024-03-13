@@ -1,0 +1,33 @@
+# nonk8s
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: matrikkel-rest-api-kommunereform-team
+spec:
+  type: team
+  parent: Eiendom
+  children: [matrikkel-rest-api-kommunereform-security-champion]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: matrikkel-rest-api-kommunereform-security-champion
+  annotations:
+    github.com/user-login: lislei
+spec:
+  type: security-champion
+  parent: security-champions-Eiendom
+  members: [Matrikkel]
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: matrikkel-rest-api-kommunereform
+  links:
+    - url: https://github.com/kartverket/matrikkel-rest-api-kommunereform
+      title: matrikkel-rest-api-kommunereform på GitHub
+spec:
+  type: repo
+  lifecycle: production
+  owner: matrikkel-rest-api-kommunereform-team
