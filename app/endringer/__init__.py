@@ -5,7 +5,7 @@ from flask import abort, Blueprint, current_app, jsonify, request
 
 from .models import Eiendom, Kommune, SearchArgs, ValidationError
 
-bp = Blueprint(__name__, 'endringer')
+bp = Blueprint('endringer', __name__)
 
 def booster(value, boost):
     if boost == 1:
@@ -30,16 +30,17 @@ def eiendom(id):
     search.query = Q('bool', **query)
     res = search.execute()
 
-    if res.hits.total == 0:
+    if res.hits.total.value == 0:
         abort(404)
-    hit = res.hits.hits[0]
 
-    dump_fields = ['nummer', 'id', 'type']
-    if hit['_source']['fra'] == id:
-        dump_fields.append('erstattetav')
-    if hit['_source']['til'] == id:
-        dump_fields.append('erstatter')
-    data = Eiendom(only=dump_fields).dump(hit)
+    fields = dict(id=id, nummer=id.replace('/', '-'), _source={})
+    fields['_source']['type'] = 'eiendom'
+    for hit in res.hits.hits:
+        if hit['_source']['fra'] == id:
+            fields['_source']['til'] = hit['_source']['til']
+        if hit['_source']['til'] == id:
+            fields['_source']['fra'] = hit['_source']['fra']
+    data = Eiendom().dump(fields)
 
     return jsonify(code=code, data=data, message=message)
 
@@ -55,14 +56,14 @@ def kommune(id):
     msearch = msearch.add(Search().filter('term', erstatter=id))
     responses = msearch.execute()
 
-    if responses[0].hits.total == 0:
+    if responses[0].hits.total.value == 0:
         abort(404)
 
     data = {}
     data['kommune'] = Kommune(exclude=('erstattetav',)).dump(responses[0].hits.hits[0])
-    if responses[1].hits.total > 0:
+    if responses[1].hits.total.value > 0:
         data['erstatter'] = Kommune(many=True, exclude=('erstattetav',)).dump(responses[1].hits.hits)
-    if responses[2].hits.total > 0:
+    if responses[2].hits.total.value > 0:
         data['erstattetav'] = Kommune(many=True).dump(responses[2].hits.hits)
 
     return jsonify(code=code, data=data, message=message)
@@ -102,7 +103,7 @@ def index():
     }
 
     if matches:
-        schema = Eiendom(many=True, only=('id','nummer','type'))#, only=('id','nummer','type'))
+        schema = Eiendom(many=True)
         val = '-'.join(filter(lambda val: val is not None, matches.groups()))
 
         query['filter'].append(Q('term', type='eiendom'))
@@ -136,3 +137,4 @@ def index():
 
     data = schema.dump(res.hits.hits)
     return jsonify(code=code, data=data, message=message)
+
