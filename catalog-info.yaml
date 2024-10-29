@@ -14,32 +14,6 @@ spec:
   - "matrikkel-rest-api-kommunereform-api"
 ---
 apiVersion: "backstage.io/v1alpha1"
-kind: "Group"
-metadata:
-  name: "security_champion_matrikkel-rest-api-kommunereform"
-  title: "Security Champion matrikkel-rest-api-kommunereform"
-spec:
-  type: "security_champion"
-  parent: "eiendom_security_champions"
-  members:
-  - "lislei"
-  children:
-  - "resource:matrikkel-rest-api-kommunereform"
----
-apiVersion: "backstage.io/v1alpha1"
-kind: "Resource"
-metadata:
-  name: "matrikkel-rest-api-kommunereform"
-  links:
-  - url: "https://github.com/kartverket/matrikkel-rest-api-kommunereform"
-    title: "matrikkel-rest-api-kommunereform på GitHub"
-spec:
-  type: "repo"
-  owner: "security_champion_matrikkel-rest-api-kommunereform"
-  dependencyOf:
-  - "component:matrikkel-rest-api-kommunereform"
----
-apiVersion: "backstage.io/v1alpha1"
 kind: "API"
 metadata:
   name: "matrikkel-rest-api-kommunereform-api"
