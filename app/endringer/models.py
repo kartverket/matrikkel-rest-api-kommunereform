@@ -23,8 +23,9 @@ class Eiendom(Base):
     nummer = Matrix()
 
     @pre_dump
-    def pre(self, data):
-        if 'erstatter' in self.only:
+    def pre(self, data, **kwargs):
+        fields = self.only if self.only else self.fields
+        if 'erstatter' in fields:
             data['id'] = data['_source']['til']
             data['nummer'] = data['_source']['til']
         else:
