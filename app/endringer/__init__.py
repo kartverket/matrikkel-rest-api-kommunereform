@@ -40,7 +40,10 @@ def eiendom(id):
             fields['_source']['til'] = hit['_source']['til']
         if hit['_source']['til'] == id:
             fields['_source']['fra'] = hit['_source']['fra']
-    data = Eiendom().dump(fields)
+    try:
+        data = Eiendom().dump(fields)
+    except Exception as e:
+        message = str(e)
 
     return jsonify(code=code, data=data, message=message)
 
