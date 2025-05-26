@@ -1,7 +1,7 @@
 Click==8.1.7
 elasticsearch==8.15.1
 elasticsearch-dsl==8.15.4
-Flask==3.0.3
+Flask==3.1.1
 itsdangerous==2.2.0
 Jinja2==3.1.4
 MarkupSafe==3.0.2
